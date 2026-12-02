@@ -2,6 +2,8 @@
 
 Choose which branch the Git file decorations in the Explorer compare against. Branch Compare Decorations marks every file your branch changed compared to a base branch — `origin/main`, the point where your branch was created, or any other ref — with the familiar Git badges and colors, next to the built-in decorations for uncommitted changes.
 
+![Branch Compare Decorations: picking origin/main as the base branch marks every file the branch changed in the Explorer](./.github/preview/preview.gif)
+
 ---
 
 ## ✨ Features
