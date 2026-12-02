@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import type { API as GitAPI } from '../types/git';
 import { MANIFEST } from '../constants';
 import { getBaseRefForBranch, setBaseRefForBranch } from '../utils/baseRefUtils';
+import { describeBaseRefChoice } from '../utils/baselineResolver';
 import type { BranchCompareProvider } from '../utils/branchCompareProvider';
 import { errorMessage } from '../utils/errors';
 import type { GitBranchPicker } from '../utils/gitBranchPicker';
@@ -36,8 +37,6 @@ export async function handleSetBaseBranch(gitApi: GitAPI, picker: GitBranchPicke
         return;
     }
 
-    vscode.window.showInformationMessage(chosen.trim()
-        ? `${MANIFEST.displayName}: '${branchName}' is compared to '${chosen}'.`
-        : `${MANIFEST.displayName}: Decorations disabled for '${branchName}'.`);
+    vscode.window.showInformationMessage(`${MANIFEST.displayName}: ${describeBaseRefChoice(branchName, chosen)}`);
     await provider.refresh();
 }

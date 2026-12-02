@@ -39,6 +39,21 @@ export function describeBaseRef(configuredRef: string, resolvedRef: string): str
     }
 }
 
+/** Confirmation after choosing the base ref of a branch; a blank base ref disables its decorations */
+export function describeBaseRefChoice(branchName: string, baseRef: string): string {
+    if (!baseRef.trim()) {
+        return `Decorations disabled for '${branchName}'.`;
+    }
+    switch (baseRef) {
+        case BRANCH_ORIGIN_REF:
+            return `'${branchName}' is compared to the point where it was created.`;
+        case MAIN_ORIGIN_REF:
+            return `'${branchName}' is compared to the main development branch.`;
+        default:
+            return `'${branchName}' is compared to '${baseRef}'.`;
+    }
+}
+
 /**
  * The commit to diff HEAD against. Comparing a branch with itself or its own upstream would show
  * nothing, so then the most recent fork point from any other main development branch is used instead.

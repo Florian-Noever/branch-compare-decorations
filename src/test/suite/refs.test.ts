@@ -1,6 +1,6 @@
 import * as assert from 'assert';
 import { BRANCH_ORIGIN_REF, MAIN_ORIGIN_REF } from '../../constants';
-import { describeBaseRef } from '../../utils/baselineResolver';
+import { describeBaseRef, describeBaseRefChoice } from '../../utils/baselineResolver';
 import { parseRemoteRef } from '../../utils/gitUtils';
 
 suite('parseRemoteRef', () => {
@@ -34,5 +34,22 @@ suite('describeBaseRef', () => {
 
     test('names a configured ref', () => {
         assert.strictEqual(describeBaseRef('origin/main', 'origin/main'), 'Changes vs origin/main');
+    });
+});
+
+suite('describeBaseRefChoice', () => {
+    test('describes the special base refs instead of showing their sentinel values', () => {
+        assert.strictEqual(describeBaseRefChoice('feature/login', BRANCH_ORIGIN_REF), "'feature/login' is compared to the point where it was created.");
+        assert.strictEqual(describeBaseRefChoice('feature/login', MAIN_ORIGIN_REF), "'feature/login' is compared to the main development branch.");
+    });
+
+    test('names a remote branch or a manually entered ref', () => {
+        assert.strictEqual(describeBaseRefChoice('feature/login', 'origin/main'), "'feature/login' is compared to 'origin/main'.");
+        assert.strictEqual(describeBaseRefChoice('feature/login', 'v1.4.0'), "'feature/login' is compared to 'v1.4.0'.");
+    });
+
+    test('reports disabled decorations for a blank base ref', () => {
+        assert.strictEqual(describeBaseRefChoice('feature/login', ''), "Decorations disabled for 'feature/login'.");
+        assert.strictEqual(describeBaseRefChoice('feature/login', '   '), "Decorations disabled for 'feature/login'.");
     });
 });
