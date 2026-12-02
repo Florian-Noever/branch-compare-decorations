@@ -1,11 +1,11 @@
 /**
- * Records .github/preview/preview.gif: picking a base branch marks every file the current branch
- * changed in the Explorer. Run `npm run preview`; needs VS Code, ffmpeg and git (see harness.mjs).
+ * README preview: picking a base branch marks every file the current branch changed in the
+ * Explorer. Recorded with vscode-readme-preview by `npm run preview`.
  */
 
 import path from 'node:path';
 
-import { record } from './harness.mjs';
+import { defineScenario } from 'vscode-readme-preview';
 
 const MAIN = {
     '.gitignore': 'node_modules/\ndist/\n',
@@ -65,9 +65,7 @@ export function CheckoutForm({ lines, onPlaced }: CheckoutFormProps) {
 }
 `;
 
-await record({
-    script: import.meta.url,
-    name: 'branch-compare-decorations',
+export default defineScenario({
     settings: {
         'typescript.validate.enable': false,
         'javascript.validate.enable': false
@@ -116,7 +114,7 @@ await record({
         writeFiles(repository, { 'README.md': MAIN['README.md'] + '\nSee [docs/checkout.md](docs/checkout.md) for the checkout flow.\n' });
         return repository;
     },
-    async scenario(vs) {
+    async run(vs) {
         await vs.statusBarItem('feature/checkout').waitFor({ timeout: 90000 });
         await vs.openFile('src/components/CheckoutForm.tsx');
         await vs.wait(2500);

@@ -126,7 +126,7 @@
         "check-types": "node ./node_modules/typescript/bin/tsc --noEmit",
         "lint": "node ./node_modules/eslint/bin/eslint.js src",
         "test": "node ./out/test/runTests.js",
-        "preview": "node .github/preview/scripts/record.mjs"
+        "preview": "vscode-readme-preview record"
     },
     "devDependencies": {
         "@types/mocha": "^10.0.10",
@@ -140,8 +140,8 @@
         "eslint": "^10.16.0",
         "mocha": "^12.0.3",
         "npm-run-all": "^4.1.5",
-        "playwright-core": "^1.65.2",
-        "typescript": "~6.0.3"
+        "typescript": "~6.0.3",
+        "vscode-readme-preview": "https://github.com/Florian-Noever/vscode-readme-preview/releases/download/v1.0.0/vscode-readme-preview-1.0.0.tgz"
     },
     "dependencies": {
         "async-sema": "^3.1.1"
